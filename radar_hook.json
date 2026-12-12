@@ -1,0 +1,16 @@
+{
+  "mode": "discover",
+  "logFrameStart": 900,
+  "logFrameCount": 2,
+  "debugSkip": { "from": -1, "to": -1 },
+  "rules": [
+    {
+      "name": "contoh: sembunyikan mask radar bulat",
+      "enabled": false,
+      "texW": 256, "texH": 256,
+      "count": -1,
+      "vpRegion": [0.0, 0.5, 0.4, 1.0],
+      "action": "skip"
+    }
+  ]
+}
