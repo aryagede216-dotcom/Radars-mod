@@ -142,6 +142,9 @@ static void loadConfig(void) {
 
 #pragma mark - Aturan
 
+// dideklarasikan di sini karena dipakai oleh decide() sebelum blok hook
+static void (*o_setSC)(id, SEL, MTLScissorRect);
+
 static BOOL inRegion(NSArray<NSNumber *> *r, double cx, double cy, double W, double H) {
     if (!r || W <= 0 || H <= 0) return NO;
     double nx = cx / W, ny = cy / H;
@@ -218,7 +221,6 @@ static id   (*o_newEnc)(id, SEL, MTLRenderPassDescriptor *);
 static void (*o_present)(id, SEL, id);
 static void (*o_setPipe)(id, SEL, id);
 static void (*o_setVP)(id, SEL, MTLViewport);
-static void (*o_setSC)(id, SEL, MTLScissorRect);
 static void (*o_setFTex)(id, SEL, id, NSUInteger);
 static void (*o_draw1)(id, SEL, MTLPrimitiveType, NSUInteger, NSUInteger);
 static void (*o_draw2)(id, SEL, MTLPrimitiveType, NSUInteger, NSUInteger, NSUInteger);
